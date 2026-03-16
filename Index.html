@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FedEx Logistics | Global Shipping & Delivery Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fedex-purple: #4D148C;
+            --fedex-orange: #FF6600;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .gradient-purple {
+            background: linear-gradient(135deg, #4D148C 0%, #6B21A8 100%);
+        }
+        
+        .gradient-orange {
+            background: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .tracking-line {
+            background: linear-gradient(to right, #4D148C 50%, #E5E7EB 50%);
+            background-size: 200% 100%;
+            animation: trackProgress 2s ease-in-out;
+        }
+        
+        @keyframes trackProgress {
+            0% { background-position: 100% 0; }
+            100% { background-position: 0 0; }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(77, 20, 140, 0.15);
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            transform: scale(1.02);
+            box-shadow: 0 0 0 3px rgba(77, 20, 140, 0.1);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #FF6600;
+            color: #4D148C;
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .parcel-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .route-dot {
+            animation: pulse-dot 2s infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 gradient-purple rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl font-bold text-purple-900 tracking-tight">FedEx</span>
+                        <span class="text-xs text-orange-600 font-semibold tracking-widest uppercase">Logistics</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#track" class="text-gray-700 hover:text-purple-700 font-medium transition">Track</a>
+                    <a href="#ship" class="text-gray-700 hover:text-purple-700 font-medium transition">Ship</a>
+                    <a href="#services" class="text-gray-700 hover:text-purple-700 font-medium transition">Services</a>
+                    <a href="#support" class="text-gray-700 hover:text-purple-700 font-medium transition">Support</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block text-purple-900 font-semibold hover:text-orange-600 transition">Sign In</button>
+                    <button onclick="openShippingModal()" class="gradient-orange text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all">
+                        Create Shipment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 gradient-purple opacity-5"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-orange-100/50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">
+                        <span class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+                        <span>Global Network • 220+ Countries</span>
+                    </div>
+                    
+                    <h1 class="font-display text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
+                        Ship with <span class="text-transparent bg-clip-text gradient-purple bg-gradient-to-r from-purple-900 to-purple-600">Confidence</span><br>
+                        Deliver with <span class="text-orange-600">Speed</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-600 max-w-lg leading-relaxed">
+                        Advanced logistics solutions for businesses and individuals. Real-time tracking, secure payments, and worldwide delivery.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('track')" class="gradient-purple text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl transform hover:scale-105 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-search-location"></i>
+                            <span>Track Package</span>
+                        </button>
+                        <button onclick="openShippingModal()" class="bg-white text-purple-900 border-2 border-purple-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-50 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>New Shipment</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 pt-4">
+                        <div class="flex -space-x-2">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full border-2 border-white" alt="User">
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-bold text-gray-900">2M+ Packages</div>
+                            <div class="text-gray-500">Delivered this month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-orange-500 rounded-3xl transform rotate-3 opacity-20 blur-xl"></div>
+                    <div class="relative bg-white rounded-3xl shadow-2xl p-8 parcel-float">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Tracking Number</div>
+                                <div class="text-2xl font-bold text-purple-900 font-mono">FX-7845-9921-US</div>
+                            </div>
+                            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold flex items-center">
+                                <i class="fas fa-check-circle mr-1"></i> On Time
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="relative">
+                                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full gradient-purple w-3/4 rounded-full"></div>
+                                </div>
+                                <div class="flex justify-between mt-2 text-sm">
+                                    <span class="font-semibold text-purple-900">Shipped</span>
+                                    <span class="font-semibold text-purple-900">In Transit</span>
+                                    <span class="text-gray-400">Delivered</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i class="fas fa-box text-purple-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Package Picked Up</div>
+                                        <div class="text-sm text-gray-500">Los Angeles, CA • 2:30 PM</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0 mt-1 route-dot">
+                                        <i class="fas fa-truck text-orange-600 text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">In Transit</div>
+                                        <div class="text-sm text-gray-500">Memphis, TN Hub • 8:45 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Track Section -->
+    <section id="track" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl font-bold text-gray-900 mb-4">Track Your Shipment</h2>
+                <p class="text-gray-600">Enter your tracking number to get real-time updates</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-2xl p-8 shadow-inner">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <i class="fas fa-barcode absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                        <input type="text" id="trackingInput" placeholder="Enter tracking number (e.g., FX-1234-5678)" 
+                            class="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 focus:border-purple-600 focus:outline-none input-focus text-lg font-mono uppercase">
+                    </div>
+                    <button onclick="trackPackage()" class="gradient-purple text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all flex items-center justify-center space-x-2 min-w-[160px]">
+                        <i class="fas fa-search"></i>
+                        <span>Track</span>
+                    </button>
+                </div>
+                
+                <div class="mt-4 flex flex-wrap gap-2 justify-center text-sm text-gray-500">
+                    <span>Try:</span>
+                    <button onclick="fillTracking('FX-7845-9921-US')" class="text-purple-600 hover:underline font-mono">FX-7845-9921-US</button>
+                    <button onclick="fillTracking('FX-9999-8888-UK')" class="text-purple-600 hover:underline font-mono">FX-9999-8888-UK</button>
+                </div>
+            </div>
+            
+            <!-- Tracking Result Container -->
+            <div id="trackingResult" class="hidden mt-8 animate-fade-in">
+                <!-- Dynamic content inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shipping Interface -->
+    <section id="ship" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl font-bold text-gray-900 mb-4">Create New Shipment</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Complete the form below to schedule your pickup. We handle the rest with precision and care.</p>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <!-- Progress Steps -->
+                <div class="bg-gray-50 border-b border-gray-200 px-8 py-6">
+                    <div class="flex items-center justify-between max-w-3xl mx-auto">
+                        <div class="flex items-center space-x-2" id="step1-indicator">
+                            <div class="w-10 h-10 rounded-full gradient-purple text-white flex items-center justify-center font-bold">1</div>
+                            <span class="font-semibold text-purple-900 hidden sm:block">Sender</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-300 mx-4 rounded-full">
+                            <div class="h-full bg-purple-600 w-0 transition-all duration-500" id="progress-bar"></div>
+                        </div>
+                        <div class="flex items-center space-x-2 opacity-50" id="step2-indicator">
+                            <div class="w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">2</div>
+                            <span class="font-semibold text-gray-600 hidden sm:block">Receiver</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-300 mx-4 rounded-full"></div>
+                        <div class="flex items-center space-x-2 opacity-50" id="step3-indicator">
+                            <div class="w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">3</div>
+                            <span class="font-semibold text-gray-600 hidden sm:block">Package</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-gray-300 mx-4 rounded-full"></div>
+                        <div class="flex items-center space-x-2 opacity-50" id="step4-indicator">
+                            <div class="w-10 h-10 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center font-bold">4</div>
+                            <span class="font-semibold text-gray-600 hidden sm:block">Payment</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="shipmentForm" class="p-8 lg:p-12">
+                    <!-- Step 1: Sender Details -->
+                    <div id="step1" class="space-y-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-circle text-2xl text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Sender Information</h3>
+                                <p class="text-gray-500">Tell us where we're picking up from</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Company (Optional)</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="Acme Corp">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="john@example.com">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="md:col-span-2 space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Street Address *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="123 Main Street, Apt 4B">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">City *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="New York">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700">State/Province *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="NY">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700">ZIP/Postal *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="10001">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end pt-6">
+                            <button type="button" onclick="nextStep(2)" class="gradient-purple text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center space-x-2">
+                                <span>Next Step</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Receiver Details -->
+                    <div id="step2" class="hidden space-y-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-2xl text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Receiver Information</h3>
+                                <p class="text-gray-500">Where should we deliver?</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="Jane Smith">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Company (Optional)</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="Global Industries">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="jane@example.com">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="+44 20 7123 4567">
+                            </div>
+                            <div class="md:col-span-2 space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Street Address *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="456 Delivery Lane">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">City *</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="London">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700">Postal Code *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="SW1A 1AA">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700">Country *</label>
+                                    <select required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus">
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="JP">Japan</option>
+                                        <option value="AU">Australia</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between pt-6">
+                            <button type="button" onclick="prevStep(1)" class="text-gray-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </button>
+                            <button type="button" onclick="nextStep(3)" class="gradient-purple text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center space-x-2">
+                                <span>Next Step</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Package Details -->
+                    <div id="step3" class="hidden space-y-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-box text-2xl text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Package Details</h3>
+                                <p class="text-gray-500">Tell us about your shipment</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="packageType" value="document" class="hidden peer" checked>
+                                <div class="p-6 rounded-xl border-2 border-gray-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all hover:border-purple-300 text-center">
+                                    <i class="fas fa-file-alt text-3xl text-purple-600 mb-2"></i>
+                                    <div class="font-semibold">Documents</div>
+                                    <div class="text-sm text-gray-500">Up to 0.5 kg</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="packageType" value="small" class="hidden peer">
+                                <div class="p-6 rounded-xl border-2 border-gray-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all hover:border-purple-300 text-center">
+                                    <i class="fas fa-box text-3xl text-purple-600 mb-2"></i>
+                                    <div class="font-semibold">Small Package</div>
+                                    <div class="text-sm text-gray-500">Up to 5 kg</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="packageType" value="large" class="hidden peer">
+                                <div class="p-6 rounded-xl border-2 border-gray-200 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all hover:border-purple-300 text-center">
+                                    <i class="fas fa-pallet text-3xl text-purple-600 mb-2"></i>
+                                    <div class="font-semibold">Freight</div>
+                                    <div class="text-sm text-gray-500">Over 5 kg</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Weight (kg) *</label>
+                                <input type="number" step="0.1" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="2.5" onchange="calculatePrice()">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Dimensions (L × W × H cm)</label>
+                                <div class="flex space-x-2">
+                                    <input type="number" placeholder="L" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus">
+                                    <input type="number" placeholder="W" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus">
+                                    <input type="number" placeholder="H" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus">
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Contents Description *</label>
+                                <textarea required rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="Describe the contents of your package..."></textarea>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Declared Value (USD) *</label>
+                                <input type="number" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="100.00">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700">Service Type *</label>
+                                <select required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" onchange="calculatePrice()">
+                                    <option value="standard">FedEx Standard (3-5 days)</option>
+                                    <option value="express">FedEx Express (1-2 days)</option>
+                                    <option value="overnight">FedEx Overnight</option>
+                                    <option value="economy">FedEx Economy (5-7 days)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-xl p-6 mt-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-gray-600">Estimated Shipping Cost:</span>
+                                <span class="text-3xl font-bold text-purple-900" id="estimatedCost">$0.00</span>
+                            </div>
+                            <p class="text-sm text-gray-500">Final price includes fuel surcharge and handling fees</p>
+                        </div>
+                        
+                        <div class="flex justify-between pt-6">
+                            <button type="button" onclick="prevStep(2)" class="text-gray-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </button>
+                            <button type="button" onclick="nextStep(4)" class="gradient-purple text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center space-x-2">
+                                <span>Proceed to Payment</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Payment -->
+                    <div id="step4" class="hidden space-y-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-credit-card text-2xl text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Payment Details</h3>
+                                <p class="text-gray-500">Secure payment processing</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div class="bg-gray-50 rounded-xl p-6">
+                                    <h4 class="font-semibold text-gray-900 mb-4">Payment Method</h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center p-4 bg-white rounded-lg border-2 border-purple-600 cursor-pointer">
+                                            <input type="radio" name="paymentMethod" value="card" class="text-purple-600" checked>
+                                            <div class="ml-3 flex-1">
+                                                <div class="font-semibold">Credit/Debit Card</div>
+                                                <div class="text-sm text-gray-500">Visa, Mastercard, Amex</div>
+                                            </div>
+                                            <div class="flex space-x-2">
+                                                <i class="fab fa-cc-visa text-2xl text-blue-600"></i>
+                                                <i class="fab fa-cc-mastercard text-2xl text-red-600"></i>
+                                            </div>
+                                        </label>
+                                        <label class="flex items-center p-4 bg-white rounded-lg border-2 border-gray-200 cursor-pointer hover:border-purple-300">
+                                            <input type="radio" name="paymentMethod" value="paypal" class="text-purple-600">
+                                            <div class="ml-3 flex-1">
+                                                <div class="font-semibold">PayPal</div>
+                                                <div class="text-sm text-gray-500">Pay with your PayPal account</div>
+                                            </div>
+                                            <i class="fab fa-paypal text-2xl text-blue-800"></i>
+                                        </label>
+                                        <label class="flex items-center p-4 bg-white rounded-lg border-2 border-gray-200 cursor-pointer hover:border-purple-300">
+                                            <input type="radio" name="paymentMethod" value="cod" class="text-purple-600">
+                                            <div class="ml-3 flex-1">
+                                                <div class="font-semibold">Cash on Delivery</div>
+                                                <div class="text-sm text-gray-500">Pay when you receive</div>
+                                            </div>
+                                            <i class="fas fa-money-bill-wave text-2xl text-green-600"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div id="cardDetails" class="space-y-4">
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-semibold text-gray-700">Card Number *</label>
+                                        <div class="relative">
+                                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus font-mono" placeholder="1234 5678 9012 3456">
+                                            <i class="fas fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="space-y-2">
+                                            <label class="text-sm font-semibold text-gray-700">Expiry Date *</label>
+                                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="MM/YY">
+                                        </div>
+                                        <div class="space-y-2">
+                                            <label class="text-sm font-semibold text-gray-700">CVV *</label>
+                                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="123">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-semibold text-gray-700">Cardholder Name *</label>
+                                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-purple-600 focus:outline-none input-focus" placeholder="JOHN DOE">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-1">
+                                <div class="bg-gray-900 text-white rounded-2xl p-6 sticky top-24">
+                                    <h4 class="font-semibold mb-4 text-gray-300">Order Summary</h4>
+                                    <div class="space-y-3 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Shipping Cost</span>
+                                            <span id="summaryShipping">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Insurance</span>
+                                            <span>$5.00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Fuel Surcharge</span>
+                                            <span id="summaryFuel">$0.00</span>
+                                        </div>
+                                        <div class="border-t border-gray-700 pt-3 mt-3">
+                                            <div class="flex justify-between text-lg font-bold">
+                                                <span>Total</span>
+                                                <span id="summaryTotal" class="text-orange-400">$0.00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 pt-6 border-t border-gray-700">
+                                        <div class="flex items-center space-x-2 text-xs text-gray-400 mb-4">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>SSL Secure Payment</span>
+                                        </div>
+                                        <button type="submit" onclick="processPayment(event)" class="w-full gradient-orange text-white py-3 rounded-lg font-bold hover:shadow-lg transform hover:scale-105 transition-all flex items-center justify-center space-x-2">
+                                            <span>Complete Payment</span>
+                                            <i class="fas fa-lock"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-start pt-6">
+                            <button type="button" onclick="prevStep(3)" class="text-gray-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive logistics solutions tailored to your needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group hover-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-lg">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-600 transition-colors">
+                        <i class="fas fa-shipping-fast text-2xl text-purple-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Express Shipping</h3>
+                    <p class="text-gray-600 text-sm mb-4">Next-day and 2-day delivery options for time-sensitive shipments.</p>
+                    <a href="#" class="text-purple-600 font-semibold text-sm flex items-center group-hover:text-orange-600 transition">
+                        Learn more <i class="fas fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+                
+                <div class="group hover-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-lg">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-600 transition-colors">
+                        <i class="fas fa-warehouse text-2xl text-orange-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Warehousing</h3>
+                    <p class="text-gray-600 text-sm mb-4">Strategic storage solutions with inventory management systems.</p>
+                    <a href="#" class="text-purple-600 font-semibold text-sm flex items-center group-hover:text-orange-600 transition">
+                        Learn more <i class="fas fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+                
+                <div class="group hover-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-lg">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-globe-americas text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">International</h3>
+                    <p class="text-gray-600 text-sm mb-4">Customs clearance and documentation for global trade.</p>
+                    <a href="#" class="text-purple-600 font-semibold text-sm flex items-center group-hover:text-orange-600 transition">
+                        Learn more <i class="fas fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+                
+                <div class="group hover-lift bg-white rounded-2xl p-6 border border-gray-100 shadow-lg">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-green-600 transition-colors">
+                        <i class="fas fa-boxes text-2xl text-green-600 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Freight</h3>
+                    <p class="text-gray-600 text-sm mb-4">Air, ocean, and ground freight for heavy and bulk shipments.</p>
+                    <a href="#" class="text-purple-600 font-semibold text-sm flex items-center group-hover:text-orange-600 transition">
+                        Learn more <i class="fas fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Result Template (Hidden) -->
+    <template id="trackingTemplate">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+            <div class="gradient-purple text-white p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="text-purple-200 text-sm mb-1">Tracking Number</div>
+                        <div class="text-2xl font-bold font-mono tracking-wider" id="trackNumber"></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-purple-200 text-sm mb-1">Estimated Delivery</div>
+                        <div class="text-xl font-bold" id="estDelivery"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="relative">
+                    <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+                    <div class="space-y-8" id="trackingEvents">
+                        <!-- Events inserted here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                <div class="flex justify-between items-center">
+                    <div class="flex space-x-6 text-sm">
+                        <div>
+                            <span class="text-gray-500">Shipped from:</span>
+                            <span class="font-semibold ml-1" id="shipFrom"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500">To:</span>
+                            <span class="font-semibold ml-1" id="shipTo"></span>
+                        </div>
+                    </div>
+                    <button onclick="downloadReceipt()" class="text-purple-600 hover:text-purple-800 font-semibold text-sm flex items-center">
+                        <i class="fas fa-download mr-1"></i> Download Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center transform scale-95 opacity-0 transition-all duration-300" id="successContent">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-4xl text-green-600"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Shipment Created!</h3>
+            <p class="text-gray-600 mb-6">Your tracking number is:</p>
+            <div class="bg-gray-100 rounded-xl p-4 mb-6">
+                <div class="text-2xl font-bold text-purple-900 font-mono tracking-wider" id="newTrackingNumber">FX-9999-8888-UK</div>
+            </div>
+            <div class="space-y-3">
+                <button onclick="closeSuccessModal()" class="w-full gradient-purple text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all">
+                    Track Shipment
+                </button>
+                <button onclick="closeSuccessModal(); window.location.reload()" class="w-full text-gray-600 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all">
+                    Create Another
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 gradient-purple rounded flex items-center justify-center">
+                            <i class="fas fa-box-open text-white"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold">FedEx Logistics</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Connecting people and possibilities around the world. Reliable shipping and logistics solutions since 1971.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Express Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition">Ground Delivery</a></li>
+                        <li><a href="#" class="hover:text-white transition">International</a></li>
+                        <li><a href="#" class="hover:text-white transition">Freight Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition">Track Package</a></li>
+                        <li><a href="#" class="hover:text-white transition">Claims</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2026 FedEx Logistics. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let shippingCost = 0;
+        
+        // Navigation
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function openShippingModal() {
+            scrollToSection('ship');
+            document.getElementById('shipmentForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Multi-step Form Logic
+        function nextStep(step) {
+            // Validate current step
+            const currentStepEl = document.getElementById(`step${currentStep}`);
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            let valid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('border-red-500');
+                    valid = false;
+                } else {
+                    input.classList.remove('border-red-500');
+                }
+            });
+            
+            if (!valid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Hide current step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            // Update indicators
+            document.getElementById(`step${currentStep}-indicator`).classList.add('opacity-50');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('gradient-purple', 'text-white');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('bg-gray-300', 'text-gray-600');
+            
+            // Show new step
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            
+            // Update new indicator
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('opacity-50');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('bg-gray-300', 'text-gray-600');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('gradient-purple', 'text-white');
+            
+            // Update progress bar
+            const progress = ((currentStep - 1) / 3) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            if (currentStep === 4) {
+                updateSummary();
+            }
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('opacity-50');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('gradient-purple', 'text-white');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('bg-gray-300', 'text-gray-600');
+            
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('opacity-50');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('bg-gray-300', 'text-gray-600');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('gradient-purple', 'text-white');
+            
+            const progress = ((currentStep - 1) / 3) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+        
+        // Price Calculation
+        function calculatePrice() {
+            const weight = parseFloat(document.querySelector('#step3 input[type="number"]').value) || 0;
+            const service = document.querySelector('#step3 select').value;
+            
+            let baseRate = 10;
+            let multiplier = 1;
+            
+            switch(service) {
+                case 'standard': multiplier = 1; break;
+                case 'express': multiplier = 2.5; break;
+                case 'overnight': multiplier = 4; break;
+                case 'economy': multiplier = 0.8; break;
+            }
+            
+            shippingCost = (baseRate + (weight * 2)) * multiplier;
+            document.getElementById('estimatedCost').textContent = `$${shippingCost.toFixed(2)}`;
+        }
+        
+        function updateSummary() {
+            const fuel = shippingCost * 0.15;
+            const total = shippingCost + 5 + fuel;
+            
+            document.getElementById('summaryShipping').textContent = `$${shippingCost.toFixed(2)}`;
+            document.getElementById('summaryFuel').textContent = `$${fuel.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Payment Processing
+        function processPayment(e) {
+            e.preventDefault();
+            
+            const btn = e.target;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                const trackingNum = 'FX-' + Math.random().toString(36).substr(2, 4).toUpperCase() + '-' + 
+                                  Math.random().toString(36).substr(2, 4).toUpperCase() + '-' + 
+                                  ['US', 'UK', 'CA', 'DE'][Math.floor(Math.random() * 4)];
+                
+                document.getElementById('newTrackingNumber').textContent = trackingNum;
+                
+                const modal = document.getElementById('successModal');
+                const content = document.getElementById('successContent');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('successContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+        
+        // Tracking System
+        function fillTracking(num) {
+            document.getElementById('trackingInput').value = num;
+            trackPackage();
+        }
+        
+        function trackPackage() {
+            const input = document.getElementById('trackingInput').value.trim();
+            if (!input) {
+                alert('Please enter a tracking number');
+                return;
+            }
+            
+            const resultContainer = document.getElementById('trackingResult');
+            resultContainer.classList.remove('hidden');
+            resultContainer.innerHTML = '<div class="text-center py-12"><i class="fas fa-spinner fa-spin text-4xl text-purple-600"></i><p class="mt-4 text-gray-600">Tracking your package...</p></div>';
+            
+            setTimeout(() => {
+                const template = document.getElementById('trackingTemplate').content.cloneNode(true);
+                
+                // Generate mock data based on tracking number
+                const destinations = {
+                    'US': { from: 'Los Angeles, CA', to: 'New York, NY', time: '2 days' },
+                    'UK': { from: 'London, UK', to: 'Manchester, UK', time: '1 day' },
+                    'CA': { from: 'Toronto, ON', to: 'Vancouver, BC', time: '4 days' }
+                };
+                const suffix = input.split('-')[2] || 'US';
+                const route = destinations[suffix] || destinations['US'];
+                
+                template.getElementById('trackNumber').textContent = input;
+                template.getElementById('estDelivery').textContent = new Date(Date.now() + 172800000).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                template.getElementById('shipFrom').textContent = route.from;
+                template.getElementById('shipTo').textContent = route.to;
+                
+                const events = [
+                    { icon: 'fa-check-circle', color: 'bg-green-500', title: 'Delivered', location: route.to, time: 'Pending', current: false },
+                    { icon: 'fa-truck', color: 'bg-orange-500', title: 'Out for Delivery', location: 'Local Facility', time: 'Today, 8:00 AM', current: true },
+                    { icon: 'fa-warehouse', color: 'bg-purple-500', title: 'Arrived at Facility', location: 'Regional Hub', time: 'Yesterday, 11:30 PM', current: false },
+                    { icon: 'fa-shipping-fast', color: 'bg-blue-500', title: 'In Transit', location: 'National Hub', time: 'Yesterday, 4:15 PM', current: false },
+                    { icon: 'fa-box', color: 'bg-gray-400', title: 'Picked Up', location: route.from, time: '2 days ago, 2:30 PM', current: false }
+                ];
+                
+                const eventsContainer = template.getElementById('trackingEvents');
+                events.forEach((event, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'relative flex items-start space-x-4';
+                    div.innerHTML = `
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 rounded-full ${event.color} flex items-center justify-center text-white shadow-lg ${event.current ? 'ring-4 ring-orange-200 route-dot' : ''}">
+                                <i class="fas ${event.icon} text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1 pt-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="font-bold text-lg ${event.current ? 'text-orange-600' : 'text-gray-900'}">${event.title}</div>
+                                    <div class="text-gray-600">${event.location}</div>
+                                </div>
+                                <div class="text-sm text-gray-500 font-medium">${event.time}</div>
+                            </div>
+                            ${event.current ? '<div class="mt-2 text-sm text-orange-600 font-medium"><i class="fas fa-info-circle mr-1"></i> Your package is on the delivery vehicle</div>' : ''}
+                        </div>
+                    `;
+                    eventsContainer.appendChild(div);
+                });
+                
+                resultContainer.innerHTML = '';
+                resultContainer.appendChild(template);
+            }, 1500);
+        }
+        
+        function downloadReceipt() {
+            alert('Receipt download started...');
+        }
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+        
+        // Payment method toggle
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const cardDetails = document.getElementById('cardDetails');
+                if (e.target.value === 'card') {
+                    cardDetails.style.display = 'block';
+                } else {
+                    cardDetails.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
